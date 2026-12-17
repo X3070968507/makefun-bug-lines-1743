@@ -13,8 +13,8 @@ import sys
 import unicodedata
 
 LINE = (
-    "[Bug] App deleted the file I selected and confirmed "
-    "— please add an 'I was bluffing' button"
+    "[Bug] App deleted the file I selected, confirmed, and confirmed "
+    "again — still no 'I was bluffing' button"
 )
 
 MAX_CHARS = 140
