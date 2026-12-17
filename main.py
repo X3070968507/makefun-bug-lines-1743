@@ -62,6 +62,18 @@ def write_entry(output_dir, line):
     return path
 
 
+def verify_output(path, line):
+    """Read the file back and confirm its bytes and permission bits."""
+    with open(path, "rb") as handle:
+        actual = handle.read()
+    expected = (line + "\n").encode("utf-8")
+    if actual != expected:
+        raise IOError("written entry does not match the intended line")
+    mode = os.stat(path).st_mode & 0o777
+    if mode != OUTPUT_MODE:
+        raise IOError("entry mode is %04o, expected %04o" % (mode, OUTPUT_MODE))
+
+
 def main():
     line = validate(LINE)
     output_dir = os.environ.get("ENTRY_OUTPUT_DIR") or DEFAULT_OUTPUT_DIR
@@ -69,6 +81,7 @@ def main():
         path = write_entry(output_dir, line)
     except PermissionError:
         path = write_entry(FALLBACK_OUTPUT_DIR, line)
+    verify_output(path, line)
     print("Wrote %d-char line to %s" % (len(line), path))
     return 0
 
